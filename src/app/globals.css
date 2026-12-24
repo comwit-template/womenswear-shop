@@ -49,6 +49,18 @@
 :is([data-slot="bottom-nav"], [data-slot="app-bar"]) {
   --pill-radius: 9999px;
 }
+/* 내려도 본문 글자가 막대와 탭에 비치지 않게 바탕을 채운다. */
+[data-slot="app-bar"] {
+  background: var(--background);
+}
+[data-slot="app-bar"] > .glass-fade {
+  display: none;
+}
+[data-slot="bottom-nav"] {
+  --glass-opacity: 0.95;
+  --glass-blur: 10px;
+  --glass-tint: var(--canvas);
+}
 
 @layer base {
   /* 스크롤바 자리를 늘 잡아 둔다 — 페이지가 스크롤되든 아니든 폭이 같다. 다이얼로그 스크롤 잠금
@@ -121,11 +133,10 @@
   display: flex;
   align-items: flex-start;
   gap: calc(var(--u) * 4.4);
-  height: calc(var(--u) * 57.5);
-  min-height: 560px;
+  min-height: calc(var(--u) * 57.5);
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0 40px;
+  padding: 0 40px 76px;
   scrollbar-width: none;
   user-select: none;
 }
@@ -226,6 +237,13 @@
 }
 .mw-look li button:hover img {
   translate: 0 -3px;
+}
+.mw-rail .mw-look ul {
+  flex-wrap: nowrap;
+  gap: min(14px, var(--u));
+}
+.mw-rail .mw-look li img {
+  width: min(58px, calc(var(--u) * 4.1));
 }
 .mw-hero-foot {
   position: absolute;
@@ -1046,7 +1064,6 @@
   }
   .mw-rail {
     gap: 14px;
-    height: auto;
     min-height: 0;
     padding: 10px 20px 22px;
     scroll-snap-type: x mandatory;
@@ -1069,11 +1086,13 @@
   .mw-look h3 b {
     font-size: 32px;
   }
-  .mw-look ul {
+  .mw-look ul,
+  .mw-rail .mw-look ul {
     flex-wrap: nowrap;
     gap: 9px;
   }
-  .mw-look li img {
+  .mw-look li img,
+  .mw-rail .mw-look li img {
     width: 55px;
   }
   .mw-hero-foot {
@@ -1314,7 +1333,11 @@
     padding: 22px 20px;
   }
   .shop-footer {
-    padding: 40px 20px calc(84px + env(safe-area-inset-bottom));
+    /* 하단 탭 뒤까지 바탕을 잇는다(탭 높이 74px). */
+    --tab: calc(64px + max(10px, env(safe-area-inset-bottom)));
+    position: relative;
+    margin-bottom: calc(var(--tab) * -1);
+    padding: 40px 20px calc(var(--tab) + 14px);
   }
   .shop-footer > div {
     flex-wrap: wrap;
