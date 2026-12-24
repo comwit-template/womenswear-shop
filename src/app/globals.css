@@ -172,6 +172,10 @@
   --w: 18;
   --top: 14;
 }
+/* 화면이 낮아 사진이 줄어도 아래 옷 줄보다 좁아지지 않는다. 옆 룩과 겹치는 대신 첫 화면이 길어진다. */
+:is(.mw-rail, .mw-looks > ul, .mw-worn-in > ul) > li {
+  min-width: min-content;
+}
 .mw-look h3 {
   display: flex;
   align-items: baseline;
@@ -235,6 +239,9 @@
   height: auto;
   transition: translate 0.25s;
 }
+.mw-look li img {
+  max-width: none;
+}
 .mw-look li button:hover img {
   translate: 0 -3px;
 }
@@ -244,6 +251,11 @@
 }
 .mw-rail .mw-look li img {
   width: min(58px, calc(var(--u) * 4.1));
+}
+/* 다섯 벌이 넘으면 줄을 바꾼다. */
+.mw-rail .mw-look ul:has(> :nth-child(5)),
+.mw-look ul:has(> :nth-child(5)) {
+  flex-wrap: wrap;
 }
 .mw-hero-foot {
   position: absolute;
