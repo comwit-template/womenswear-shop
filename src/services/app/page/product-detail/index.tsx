@@ -1,11 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
+import { choiceImage } from "@/lib/commerce";
 import { keepPreviousKey } from "@/lib/state";
 import { useCatalog } from "@/services/app/state/catalog";
 import { useMobile } from "@comwit/ui";
 import { Purchase } from "./purchase";
 import { Story } from "./story";
+import { WornIn } from "./worn-in";
 import { ProductNotFound } from "./not-found";
 
 export { ProductDetailSkeleton } from "./skeleton";
@@ -41,6 +43,7 @@ export default function ProductDetail({
   // seed 위에서 재조회가 실패하면 `isError` 와 함께 목록 항목이 그대로 남는다.
   if (!product) return <ProductNotFound />;
 
+  const color = chosen ?? product.images[0]?.url;
   // 이 템플릿의 목록 항목은 곧 상세(같은 presentProduct)라 `isPartial` 동안에도 모든 필드가 있다.
   // 상세에만 있는 필드를 더하면 `catalog.detail.isPartial ? <SectionBones /> : <Section data={product.x} />` 로 가른다.
   const purchase = (
@@ -48,20 +51,21 @@ export default function ProductDetail({
       key={product.id}
       product={product}
       mobile={isMobile}
-      onSelect={(sku) => {
-        const photo = product.detail.swatches.find(
-          ({ value, image }) =>
-            image && sku.options.some((option) => option.value === value),
-        )?.image;
-        if (!photo) return;
+      onChoose={(choice) => {
+        const photo = choiceImage(product, choice)?.url;
+        if (!photo || photo === color) return;
         setChosen(photo);
         gallery.current?.scrollTo({ left: 0 });
       }}
     />
   );
-  const images = product.images.toSorted(
-    (a, b) => Number(b.url === chosen) - Number(a.url === chosen),
+  // 고르지 않은 색의 사진은 빼고, 고른 색의 사진을 맨 앞에 둔다.
+  const others = product.detail.swatches.flatMap(({ image }) =>
+    image && image !== color ? [image] : [],
   );
+  const images = product.images
+    .filter(({ url }) => !others.includes(url))
+    .toSorted((a, b) => Number(b.url === color) - Number(a.url === color));
   return (
     <main
       aria-busy={catalog.detail.isPartial}
@@ -84,9 +88,13 @@ export default function ProductDetail({
         <h1>{product.name}</h1>
         <p className="shop-price">{product.priceLabel}</p>
         <p className="shop-description">{product.description}</p>
+        {product.detail.fit && <p className="mw-fit">{product.detail.fit}</p>}
         {!isMobile && purchase}
       </section>
       <Story detail={product.detail} />
+      <Suspense fallback={null}>
+        <WornIn productId={product.id} />
+      </Suspense>
       {isMobile && purchase}
     </main>
   );

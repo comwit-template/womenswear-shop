@@ -5,11 +5,11 @@ import { storefrontText } from "@/lib/ui-text";
 import { EmptyState } from "@/lib/components/ui/empty-state";
 import { ProductCard } from "@/services/app/_components/product-card";
 
-// 읽는 상태: useCatalog list(.suspend — 기본 필터, 첫 페이지 8개). 목록 화면과 인자가 달라 캐시 키도 따로다.
+// 읽는 상태: useCatalog list(.suspend — 기본 필터, 첫 페이지 10개). 목록 화면과 인자가 달라 캐시 키도 따로다.
 // 홈에 다시 오면 같은 인자의 캐시로 바로 그린다. 카드는 평범한 링크 — 상세는 detail 의 `seed` 가 이 캐시에서 항목을 찾아 바로 그린다.
 const NEW_ARRIVALS = {
   filter: { search: "", status: "" },
-  pageable: { page: 1, limit: 8 },
+  pageable: { page: 1, limit: 10 },
 };
 
 export function NewArrivals() {

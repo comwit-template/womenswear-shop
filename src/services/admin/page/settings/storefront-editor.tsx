@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { useStorefront } from "@/services/admin/state/storefront";
-import { useAdminCatalog } from "@/services/admin/state/catalog";
 import { useMedia } from "@/services/admin/state/media";
 import { type StorefrontInput } from "@/lib/storefront";
 import { Button } from "@/lib/components/ui/button";
@@ -9,12 +8,13 @@ import { Input } from "@/lib/components/ui/input";
 import { TextField } from "@/lib/components/ui/text-field";
 import { Checkbox } from "@/lib/components/ui/checkbox";
 import { Alert } from "@/lib/components/ui/alert";
-import { Pager } from "@/lib/components/ui/pager";
 import {
   AdminPage,
   AdminSection,
   ImageField,
 } from "@/services/admin/_components";
+import { LookEditor } from "./look-editor";
+import { ProductPicker } from "./product-picker";
 
 export function StorefrontEditor() {
   const state = useStorefront((s) => ({
@@ -43,14 +43,6 @@ function Editor({ initial }: { initial: StorefrontInput }) {
   const media = useMedia((s) => ({
     busy: s.isSaving,
     error: s.error,
-  }));
-  const catalog = useAdminCatalog((s) => ({
-    list: s.list.load({
-      filter: s.filter,
-      pageable: { page: s.page, limit: 20 },
-    }),
-    filter: s.filter,
-    actions: s.actions,
   }));
   const [section, setSection] = useState(0);
   function updateBanner(
@@ -90,12 +82,16 @@ function Editor({ initial }: { initial: StorefrontInput }) {
   }
   return (
     <AdminPage width="4xl">
-      <AdminSection title="홈 배너 · 진열">
+      <AdminSection title="룩북 · 홈 배너 · 진열">
         <p className="text-body text-soft-foreground">
-          위에서부터 노출합니다. 켜진 배너가 홈 첫 지면에 표시되고, 배너가
-          없으면 상품이 바로 이어집니다.
+          홈은 룩, 카테고리, 새 상품 순서로 시작하고 그 아래로 배너와 진열이 한
+          장씩 번갈아 나옵니다.
         </p>
         <fieldset disabled={settings.busy || media.busy} className="space-y-6">
+          <LookEditor
+            looks={draft.looks}
+            onChange={(looks) => setDraft((old) => ({ ...old, looks }))}
+          />
           <ImageField
             label="배너 이미지 추가"
             helperText="최대 12장. 업로드 후 설명·연결 주소를 입력하고 노출을 켜주세요."
@@ -122,6 +118,33 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                 alt={banner.alt}
                 className="max-h-48 w-full object-contain"
               />
+              <ImageField
+                label={
+                  banner.mobileImage ? "휴대폰 사진 바꾸기" : "휴대폰 사진"
+                }
+                helperText="세로 사진(4:5)을 올리면 휴대폰에서 이 사진이 나옵니다. 비우면 가로 사진이 나옵니다."
+                onImage={(mobileImage) => updateBanner(index, { mobileImage })}
+              />
+              {banner.mobileImage && (
+                <div className="flex items-end gap-3">
+                  <img
+                    src={banner.mobileImage.thumb ?? banner.mobileImage.url}
+                    width={banner.mobileImage.width}
+                    height={banner.mobileImage.height}
+                    alt={`배너 ${index + 1} 휴대폰 사진`}
+                    className="h-28 w-auto"
+                  />
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() =>
+                      updateBanner(index, { mobileImage: undefined })
+                    }
+                  >
+                    휴대폰 사진 제거
+                  </Button>
+                </div>
+              )}
               <TextField label={`배너 ${index + 1} 설명`} required>
                 <Input
                   value={banner.alt}
@@ -248,7 +271,9 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => updateCollection(index, { image: undefined })}
+                    onClick={() =>
+                      updateCollection(index, { image: undefined })
+                    }
                   >
                     사진 제거
                   </Button>
@@ -300,9 +325,7 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() =>
-                    updateCollection(index, { productIds: [] })
-                  }
+                  onClick={() => updateCollection(index, { productIds: [] })}
                 >
                   선택 초기화
                 </Button>
@@ -310,63 +333,19 @@ function Editor({ initial }: { initial: StorefrontInput }) {
             </section>
           ))}
           {draft.collections[section] && (
-            <section className="space-y-3">
-              <h3 className="text-title-md">진열 {section + 1} 상품 선택</h3>
-              <Input
-                aria-label="진열 상품 검색"
-                value={catalog.filter.search}
-                placeholder="상품명 검색"
-                onChange={(event) =>
-                  catalog.actions.setFilter({ search: event.target.value })
-                }
-              />
-              {catalog.list.isError && (
-                <Alert tone="destructive">상품을 불러오지 못했습니다.</Alert>
-              )}
-              {catalog.list.data.items.map((product) => (
-                <label
-                  key={product.id}
-                  className="flex items-center gap-3 py-2"
-                >
-                  <Checkbox
-                    checked={draft.collections[section].productIds.includes(
-                      product.id,
-                    )}
-                    onCheckedChange={(checked) =>
-                      setDraft({
-                        ...draft,
-                        collections: draft.collections.map((item, i) =>
-                          i === section
-                            ? {
-                                ...item,
-                                productIds: checked
-                                  ? [
-                                      ...new Set([
-                                        ...item.productIds,
-                                        product.id,
-                                      ]),
-                                    ]
-                                  : item.productIds.filter(
-                                      (id) => id !== product.id,
-                                    ),
-                              }
-                            : item,
-                        ),
-                      })
-                    }
-                  />
-                  {product.name}
-                  <span className="text-caption text-muted-foreground">
-                    {product.statusLabel}
-                  </span>
-                </label>
-              ))}
-              <Pager
-                page={catalog.list.data.page}
-                totalPages={catalog.list.data.totalPages}
-                onChange={(page) => catalog.actions.setPage(page)}
-              />
-            </section>
+            <ProductPicker
+              title={draft.collections[section].title || "새 진열"}
+              limit={24}
+              selected={draft.collections[section].productIds}
+              onToggle={({ id }, checked) => {
+                const { productIds } = draft.collections[section];
+                updateCollection(section, {
+                  productIds: checked
+                    ? [...new Set([...productIds, id])]
+                    : productIds.filter((item) => item !== id),
+                });
+              }}
+            />
           )}
           <Button onClick={() => void settings.actions.save(draft)}>
             홈 콘텐츠 저장

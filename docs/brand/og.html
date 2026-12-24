@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름, 한 줄, 사진, 색을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: "Gilda Display";
+    src: url("../../src/app/fonts/GildaDisplay.woff2");
+  }
+  @font-face {
+    font-family: "Pretendard";
+    src: url("../../src/app/fonts/PretendardVariable.woff2");
+    font-weight: 45 920;
+  }
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: #d8ded3;
+    color: #303433;
+  }
+  h1 {
+    position: absolute;
+    top: 238px;
+    left: 64px;
+    margin: 0;
+    font: 400 92px/1 "Gilda Display", serif;
+    letter-spacing: -0.02em;
+  }
+  p {
+    position: absolute;
+    top: 356px;
+    left: 70px;
+    margin: 0;
+    font: 400 26px/1 "Pretendard", sans-serif;
+    letter-spacing: -0.03em;
+  }
+  img {
+    position: absolute;
+    display: block;
+    height: auto;
+  }
+</style>
+<h1>Mildweather</h1>
+<p>흐리고 바람 없는 날의 옷</p>
+<img src="../../public/sample/look-01.webp" style="right: 292px; top: 188px; width: 236px" />
+<img src="../../public/sample/look-03.webp" style="right: 0; top: 0; width: 264px; height: 100%; object-fit: cover" />

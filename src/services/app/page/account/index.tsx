@@ -11,7 +11,7 @@ export default function Account() {
     actions: s.actions,
   }));
   return (
-    <AppScreen bar="tab" title="내 계정">
+    <AppScreen>
       <main className="shop-section">
         <h1 className="shop-page-title">내 계정</h1>
         {user.me ? (

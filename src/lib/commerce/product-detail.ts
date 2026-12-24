@@ -51,6 +51,20 @@ export const productDetailSchema = z.object({
       rows: z.array(z.array(cell).max(8)).max(20).default([]),
     })
     .default({ title: "", columns: [], rows: [] }),
+  /** 모델 키와 입은 치수. 상품 이름 아래와 치수표 옆에 나온다. */
+  fit: z.string().trim().max(120).default(""),
+  /** 비침, 두께처럼 다섯 칸으로 견주는 옷감 정보. level 0 이 low, 4 가 high 쪽이다. */
+  feel: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1).max(20),
+        low: z.string().trim().max(20).default(""),
+        high: z.string().trim().max(20).default(""),
+        level: z.number().int().min(0).max(4),
+      }),
+    )
+    .max(6)
+    .default([]),
   /** 맨 아래에 작게 나오는 안내. */
   notice: z.string().trim().max(300).default(""),
 });

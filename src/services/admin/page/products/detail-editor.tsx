@@ -41,7 +41,7 @@ export function DetailEditor({
   draft: ProductInput;
   onChange(draft: ProductInput): void;
 }) {
-  const { scenes, swatches, facts, table, notice } = draft.detail;
+  const { scenes, swatches, facts, feel, fit, table, notice } = draft.detail;
   const [tableText, setTableText] = useState(() => tableToText(table));
   const update = (patch: Partial<ProductDetail>) =>
     onChange({ ...draft, detail: { ...draft.detail, ...patch } });
@@ -160,8 +160,7 @@ export function DetailEditor({
                 onClick={() =>
                   update({
                     swatches: replace(swatches, index, {
-                      image:
-                        swatch.image === image.url ? undefined : image.url,
+                      image: swatch.image === image.url ? undefined : image.url,
                     }),
                   })
                 }
@@ -268,11 +267,84 @@ export function DetailEditor({
             value={tableText}
             onChange={(event) => {
               setTableText(event.target.value);
-              update({ table: { ...table, ...textToTable(event.target.value) } });
+              update({
+                table: { ...table, ...textToTable(event.target.value) },
+              });
             }}
           />
         </TextField>
       </Group>
+
+      <Group title="옷감">
+        {feel.map((item, index) => (
+          <div key={index} className="flex flex-wrap items-center gap-2">
+            {(["name", "low", "high"] as const).map((key, column) => (
+              <Input
+                key={key}
+                className="w-28"
+                aria-label={`옷감 ${index + 1} ${["이름", "왼쪽 끝", "오른쪽 끝"][column]}`}
+                placeholder={["두께", "얇음", "도톰함"][column]}
+                maxLength={20}
+                value={item[key]}
+                onChange={(event) =>
+                  update({
+                    feel: replace(feel, index, { [key]: event.target.value }),
+                  })
+                }
+              />
+            ))}
+            {[0, 1, 2, 3, 4].map((level) => (
+              <Button
+                key={level}
+                type="button"
+                size="icon"
+                variant={item.level === level ? "default" : "outline"}
+                aria-label={`옷감 ${index + 1} ${level + 1}번째 칸`}
+                aria-pressed={item.level === level}
+                onClick={() =>
+                  update({ feel: replace(feel, index, { level }) })
+                }
+              >
+                {level + 1}
+              </Button>
+            ))}
+            <IconButton
+              label={`옷감 ${index + 1} 제거`}
+              onClick={() => update({ feel: without(feel, index) })}
+            >
+              <Trash2 />
+            </IconButton>
+          </div>
+        ))}
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={feel.length >= 6}
+          onClick={() =>
+            update({
+              feel: [
+                ...feel,
+                { name: "두께", low: "얇음", high: "도톰함", level: 2 },
+              ],
+            })
+          }
+        >
+          옷감 추가
+        </Button>
+      </Group>
+
+      <TextField
+        label="모델 키와 입은 치수"
+        helperText="상품 이름 아래와 치수표에 나옵니다."
+      >
+        <Input
+          value={fit}
+          maxLength={120}
+          placeholder="모델 키 168cm, 1 치수를 입었어요."
+          onChange={(event) => update({ fit: event.target.value })}
+        />
+      </TextField>
 
       <TextField label="맨 아래 안내" helperText="비우면 나오지 않습니다.">
         <Input

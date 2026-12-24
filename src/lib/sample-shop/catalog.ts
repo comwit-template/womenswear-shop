@@ -16,6 +16,7 @@ import {
   categories as groups,
   detailNotice,
   items,
+  looks,
   pictureSizes,
   sections,
   type SampleItem,
@@ -23,9 +24,10 @@ import {
 
 const STOCK = 20;
 const address = (file: string) => `/sample/${file}`;
+/** 목록과 작은 사진에는 `public/sample/thumb/` 의 같은 이름 파일(폭 560)을 쓴다. */
 function picture(file: string): ImageAsset {
-  const [width, height] = pictureSizes[file] ?? [1000, 1000];
-  return { url: address(file), width, height };
+  const [width, height] = pictureSizes[file] ?? [1000, 1250];
+  return { url: address(file), width, height, thumb: address("thumb/" + file) };
 }
 
 const categories: CategoryView[] = groups.map(({ id, name, image }) => ({
@@ -79,6 +81,8 @@ const products: ProductView[] = items.map((item) => {
         ...(image ? { image: address(image) } : {}),
       })),
       facts: (item.facts ?? []).map(([name, value]) => ({ name, value })),
+      fit: item.fit ?? "",
+      feel: item.feel ?? [],
       table: item.table ?? { title: "", columns: [], rows: [] },
       notice: detailNotice,
     },
@@ -92,23 +96,34 @@ const productById = new Map(products.map((product) => [product.id, product]));
 const home: StorefrontView = {
   name: shopInfo.name,
   categories,
-  banners: banners.map(({ image, title, text, color, category, product }) => ({
-    image: picture(image),
-    alt: title,
-    title,
-    text,
-    color,
-    href: category
-      ? `/products?category=${category}`
-      : product
-        ? `/products/${product}`
-        : "/products",
-    enabled: true,
-  })),
+  banners: banners.map(
+    ({ image, mobileImage, title, text, color, category, product }) => ({
+      image: picture(image),
+      ...(mobileImage ? { mobileImage: picture(mobileImage) } : {}),
+      alt: title,
+      title,
+      text,
+      color,
+      href: category
+        ? `/products?category=${category}`
+        : product
+          ? `/products/${product}`
+          : "/products",
+      enabled: true,
+    }),
+  ),
   collections: sections.map(({ title, image, items }) => ({
     title,
     ...(image ? { image: picture(image) } : {}),
     products: items.flatMap((id) => productById.get(id) ?? []),
+  })),
+  looks: looks.map(({ image, items, ...look }) => ({
+    ...look,
+    image: picture(image),
+    items: items.flatMap(({ product: id, ...item }) => {
+      const product = productById.get(id);
+      return product ? [{ product, ...item }] : [];
+    }),
   })),
 };
 

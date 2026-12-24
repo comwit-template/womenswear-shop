@@ -20,6 +20,8 @@ export const storefrontSchema = z.object({
     .array(
       z.object({
         image: imageSchema,
+        /** 휴대폰에서 쓰는 세로 사진. 비우면 가로 사진을 그대로 쓴다. */
+        mobileImage: imageSchema.optional(),
         alt: z.string().trim().min(1).max(160),
         href: storefrontHref,
         enabled: z.boolean(),
@@ -46,8 +48,34 @@ export const storefrontSchema = z.object({
     )
     .max(24)
     .default([]),
+  /** 룩북. 앞에서부터 여섯 장이 홈 첫 화면에 서고, 전체는 `/looks` 에 나온다. */
+  looks: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1).max(40),
+        /** 사진 옆에 크게 적는 짧은 글(예: 18°). */
+        note: z.string().trim().max(8).optional(),
+        image: imageSchema,
+        /** 입은 옷. x, y 는 사진 안에서 누르는 자리(%), option 은 사진 속 색. */
+        items: z
+          .array(
+            z.object({
+              productId: entityId,
+              x: z.number().min(0).max(100),
+              y: z.number().min(0).max(100),
+              option: z.string().trim().max(60).optional(),
+            }),
+          )
+          .max(8),
+      }),
+    )
+    .max(40)
+    .default([]),
 });
 export type StorefrontInput = z.infer<typeof storefrontSchema>;
+export type LookView = Omit<StorefrontInput["looks"][number], "items"> & {
+  items: { product: ProductView; x: number; y: number; option?: string }[];
+};
 export type StorefrontView = {
   name: string;
   banners: StorefrontInput["banners"];
@@ -56,9 +84,11 @@ export type StorefrontView = {
     image?: ImageAsset;
     products: ProductView[];
   }[];
+  looks: LookView[];
   categories: CategoryView[];
 };
 export const emptyStorefront = (): StorefrontInput => ({
   banners: [],
   collections: [],
+  looks: [],
 });

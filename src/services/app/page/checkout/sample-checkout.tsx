@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useHydrated } from "@/lib/use-hydrated";
 import { useCart } from "@/services/app/state/cart";
 import { useCheckout } from "@/services/app/state/checkout";
 import { useUser } from "@/services/app/state/user";
@@ -9,6 +10,7 @@ import { OrderLines } from "./order-lines";
 
 /** 견본 상점의 주문서. 배송지와 결제를 묻지 않고 이 브라우저에만 주문을 남긴다. */
 export function SampleCheckout() {
+  const hydrated = useHydrated();
   const router = useRouter();
   const shopper = useUser((s) => s.me.data);
   const { cart, cartActions } = useCart((s) => ({
@@ -19,7 +21,7 @@ export function SampleCheckout() {
     actions: s.actions,
     pending: s.isSaving,
   }));
-  if (!cart.data) return null;
+  if (!hydrated || !cart.data) return null;
   if (!cart.data.items.length)
     return (
       <div className="mx-auto max-w-xl space-y-5 px-5 py-12">
@@ -27,12 +29,9 @@ export function SampleCheckout() {
       </div>
     );
   return (
-    <section className="mx-auto max-w-xl space-y-5 px-5 py-12">
+    <section className="shop-checkout mx-auto max-w-xl space-y-5 px-5 py-8">
       <h1 className="text-display-sm">주문서</h1>
-      <OrderLines
-        items={cart.data.items}
-        shippingFee={cart.data.shippingFee}
-      />
+      <OrderLines items={cart.data.items} shippingFee={cart.data.shippingFee} />
       <p className="rounded-card bg-muted p-4 text-body-sm">
         견본 상점이라 실제로 결제되거나 배송되지 않아요. 주문은 이 브라우저에만
         남아요.

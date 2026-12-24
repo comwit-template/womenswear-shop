@@ -54,38 +54,32 @@ beforeEach(async () => {
   const now = new Date();
   productId = uuid();
   categoryId = uuid();
-  await context.db
-    .insert(schema.categories)
-    .values({
-      id: categoryId,
-      name: "Category",
-      slug: "category",
-      createdAt: now,
-      updatedAt: now,
-    });
-  await context.db
-    .insert(schema.products)
-    .values({
-      id: productId,
-      categoryId,
-      name: "Product",
-      slug: "product",
-      status: "active",
-      images: "[]",
-      createdAt: now,
-      updatedAt: now,
-    });
-  await context.db
-    .insert(schema.mediaAssets)
-    .values({
-      id: uuid(),
-      storageKey: "products/banner.webp",
-      status: "ready",
-      image: JSON.stringify(image),
-      ownerId: "admin",
-      createdAt: now,
-      updatedAt: now,
-    });
+  await context.db.insert(schema.categories).values({
+    id: categoryId,
+    name: "Category",
+    slug: "category",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await context.db.insert(schema.products).values({
+    id: productId,
+    categoryId,
+    name: "Product",
+    slug: "product",
+    status: "active",
+    images: "[]",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await context.db.insert(schema.mediaAssets).values({
+    id: uuid(),
+    storageKey: "products/banner.webp",
+    status: "ready",
+    image: JSON.stringify(image),
+    ownerId: "admin",
+    createdAt: now,
+    updatedAt: now,
+  });
 });
 afterEach(() => {
   client.close();
@@ -98,6 +92,14 @@ it("publishes administrator uploads, links and order from the persisted home doc
       { image, alt: "Second banner", href: "/cart", enabled: true },
     ],
     collections: [{ title: "Selected", productIds: [productId] }],
+    looks: [
+      {
+        title: "Look",
+        note: "18°",
+        image,
+        items: [{ productId, x: 40, y: 60 }],
+      },
+    ],
   };
   await adminSave(input);
   expect(await adminFind()).toEqual(input);
@@ -107,6 +109,11 @@ it("publishes administrator uploads, links and order from the persisted home doc
     "Second banner",
   ]);
   expect(home.collections[0].products[0].id).toBe(productId);
+  expect(home.looks[0].items[0]).toMatchObject({
+    x: 40,
+    y: 60,
+    product: { id: productId },
+  });
   expect(home.categories[0].id).toBe(categoryId);
   await adminSave({ ...input, banners: [...input.banners].reverse() });
   expect((await publicFind()).banners[0].href).toBe("/cart");
@@ -116,12 +123,17 @@ it("renders no artificial banner and removes disabled banners and unpublished co
   await adminSave({
     banners: [{ image, alt: "Hidden", href: "/products", enabled: false }],
     collections: [{ title: "Selected", productIds: [productId] }],
+    looks: [{ title: "Look", image, items: [{ productId, x: 40, y: 60 }] }],
   });
   await context
     .db!.update(schema.products)
     .set({ status: "draft" })
     .where(eq(schema.products.id, productId));
-  expect(await publicFind()).toMatchObject({ banners: [], collections: [] });
+  expect(await publicFind()).toMatchObject({
+    banners: [],
+    collections: [],
+    looks: [],
+  });
   await adminSave(emptyStorefront());
   expect(await adminFind()).toEqual(emptyStorefront());
 });
@@ -154,6 +166,7 @@ it("protects editing, validates links and rejects an unverified upload without r
         },
       ],
       collections: [],
+      looks: [],
     }),
   ).rejects.toThrow();
   expect(await adminFind()).toEqual(emptyStorefront());

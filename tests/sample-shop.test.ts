@@ -1,6 +1,13 @@
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { productDetailSchema } from "@/lib/commerce";
+import {
+  canChoose,
+  choose,
+  chosenSku,
+  firstChoice,
+  isSoldOut,
+  productDetailSchema,
+} from "@/lib/commerce";
 import {
   sampleCart,
   sampleCatalog,
@@ -111,7 +118,51 @@ it.each([
 
 it("shows the same setup message in the admin guide, README and AGENTS", () => {
   for (const file of ["README.md", "AGENTS.md"]) {
-    const text = readFileSync(file, "utf8").replaceAll(/\n\s*>? ?/g, " ");
+    // 인용 표시와 들여쓰기만 떼고 줄까지 비교한다.
+    const text = readFileSync(file, "utf8").replaceAll(/^ *> ?/gm, "");
     expect(text, file).toContain(SETUP_PROMPT);
   }
+  // 작업 화면의 입력칸에 그대로 들어간다. 채울 빈칸이 줄마다 하나씩 있어야 한다.
+  expect(SETUP_PROMPT.length).toBeLessThanOrEqual(1000);
+  const blanks = SETUP_PROMPT.split("\n").filter((line) => line.endsWith(":"));
+  expect(blanks.length).toBeGreaterThanOrEqual(5);
+  expect(blanks.length).toBeLessThanOrEqual(8);
+});
+
+it("keeps every look shoppable: real products, a worn colour that exists and a place inside the photo", () => {
+  for (const look of home.looks) {
+    expect(look.items.length, look.title).toBeGreaterThan(0);
+    for (const { product, option, x, y } of look.items) {
+      if (option)
+        expect(Object.values(firstChoice(product, option))).toContain(option);
+      for (const place of [x, y]) {
+        expect(place).toBeGreaterThanOrEqual(0);
+        expect(place).toBeLessThanOrEqual(100);
+      }
+    }
+  }
+});
+
+it("picks a colour first, then only the sizes left in that colour", () => {
+  const sku = (color: string, size: string, available: number) => ({
+    ...products[0].skus[0],
+    id: color + size,
+    options: [
+      { name: "색", value: color },
+      { name: "치수", value: size },
+    ],
+    available,
+  });
+  const product = {
+    ...products[0],
+    skus: [sku("먹색", "1", 0), sku("먹색", "2", 3), sku("생지", "1", 2)],
+  };
+  const ink = choose(product, {}, "색", "먹색");
+  expect(canChoose(product, ink, "치수", "1")).toBe(false);
+  expect(chosenSku(product, ink)).toBeUndefined();
+  const picked = choose(product, ink, "치수", "2");
+  expect(chosenSku(product, picked)?.id).toBe("먹색2");
+  // 색을 바꾸면 그 색에 없는 치수는 비운다.
+  expect(choose(product, picked, "색", "생지")).toEqual({ 색: "생지" });
+  expect(isSoldOut({ ...product, skus: [sku("먹색", "1", 0)] })).toBe(true);
 });

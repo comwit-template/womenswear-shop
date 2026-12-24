@@ -206,13 +206,14 @@ export {
   formatOptions,
   formatOrderNumber,
 } from "./format";
-export const emptyPage = <T,>() => ({
+export const emptyPage = <T>() => ({
   items: [] as T[],
   total: 0,
   page: 1,
   limit: 20,
   totalPages: 0,
 });
+export * from "./options";
 export { imageSchema } from "./image";
 export {
   emptyProductDetail,

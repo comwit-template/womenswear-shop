@@ -17,7 +17,11 @@ export function samplePhotos(): Record<string, string> {
       ...detail.scenes.map((scene) => scene.image),
     ]),
     ...categories.flatMap((category) => category.image ?? []),
-    ...home.banners.map((banner) => banner.image),
+    ...home.banners.flatMap(({ image, mobileImage }) => [
+      image,
+      ...(mobileImage ? [mobileImage] : []),
+    ]),
+    ...home.looks.map((look) => look.image),
     ...home.collections.flatMap((section) => section.image ?? []),
   ];
   return Object.fromEntries(images.map(({ url }) => [url, "public" + url]));
@@ -114,6 +118,9 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
       banners: home.banners.map((banner) => ({
         ...banner,
         image: uploaded(banner.image),
+        ...(banner.mobileImage
+          ? { mobileImage: uploaded(banner.mobileImage) }
+          : {}),
         // 견본 주소의 카테고리와 상품은 slug 이므로 저장된 id 로 바꾼다.
         href: banner.href
           .replace(
@@ -129,6 +136,14 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
         title,
         ...(image ? { image: uploaded(image) } : {}),
         productIds: products.flatMap((p) => productIds.get(p.slug) ?? []),
+      })),
+      looks: home.looks.map(({ image, items, ...look }) => ({
+        ...look,
+        image: uploaded(image),
+        items: items.flatMap(({ product, ...item }) => {
+          const productId = productIds.get(product.slug);
+          return productId ? [{ productId, ...item }] : [];
+        }),
       })),
     });
   return { added, homeKept };

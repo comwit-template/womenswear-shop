@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Suspense } from "react";
+import { SearchIcon } from "@comwit/ui/icons";
 import { Button } from "@/lib/components/ui/button";
 import { EmptyState } from "@/lib/components/ui/empty-state";
 import { Input } from "@/lib/components/ui/input";
@@ -30,7 +31,9 @@ export function Catalog({ params }: { params: URLSearchParams }) {
 
   return (
     <>
-      <h1 className="shop-page-title">{selected?.name ?? text.allProducts}</h1>
+      <h1 className="shop-page-title">
+        {search ? `‘${search}’` : (selected?.name ?? text.allProducts)}
+      </h1>
       <form
         className="shop-search"
         key={search}
@@ -40,14 +43,18 @@ export function Catalog({ params }: { params: URLSearchParams }) {
           router.push(changeFilter("search", String(value ?? "").trim()));
         }}
       >
+        <SearchIcon aria-hidden="true" />
         <Input
+          bare
           name="search"
           defaultValue={search}
           maxLength={120}
           aria-label={text.searchProducts}
           placeholder={text.searchProducts}
         />
-        <Button type="submit">{text.search}</Button>
+        <Button type="submit" variant="plain" size="none">
+          {text.search}
+        </Button>
       </form>
       {categories.data.length > 0 && (
         <nav className="shop-filters" aria-label={text.categories}>

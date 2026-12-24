@@ -12,10 +12,10 @@ export function ProductDetailSkeleton() {
   return (
     <main
       aria-busy="true"
-      className="mx-auto w-full max-w-5xl px-6 py-8 md:py-16"
+      className="mx-auto w-full max-w-6xl px-6 py-8 md:py-16"
     >
       <div className="grid gap-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-12">
-        <Skeleton className="aspect-[3/4] w-full rounded-card" />
+        <Skeleton className="aspect-[4/5] w-full rounded-none" />
         <div className="space-y-4">
           <Skeleton className="h-4 w-20" />
           <Skeleton className="h-8 w-3/4" />

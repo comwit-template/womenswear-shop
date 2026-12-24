@@ -16,5 +16,13 @@ export const storefront = {
         ),
       }))
       .filter((section) => section.products.length > 0),
+    looks: db.storefront.looks.map((look) => ({
+      ...look,
+      items: look.items.flatMap(({ productId, ...item }) =>
+        db.products
+          .filter(({ id, status }) => id === productId && status === "active")
+          .map((product) => ({ product, ...item })),
+      ),
+    })),
   })),
 } satisfies StorefrontAPI;

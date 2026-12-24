@@ -1,16 +1,18 @@
 "use client";
 import Link from "next/link";
+import { MinusIcon, PlusIcon } from "@comwit/ui/icons";
+import { formatMoney } from "@/lib/commerce";
+import { useHydrated } from "@/lib/use-hydrated";
 import { useCart } from "@/services/app/state/cart";
 import { useUser } from "@/services/app/state/user";
 import { AppScreen } from "@/lib/components/ui/app-screen";
 import { Button } from "@/lib/components/ui/button";
-import { Input } from "@/lib/components/ui/input";
 import { Alert } from "@/lib/components/ui/alert";
 export default function Cart() {
   const me = useUser((s) => s.me.data);
   return (
-    <AppScreen bar="tab" title="장바구니">
-      <main className="shop-section">
+    <AppScreen>
+      <main className="shop-section mw-cart">
         <h1 className="shop-page-title">장바구니</h1>
         {me ? (
           <CartItems userId={me.id} />
@@ -30,7 +32,8 @@ function CartItems({ userId }: { userId: string }) {
     busy: s.isSaving,
     actions: s.actions,
   }));
-  const cart = state.cart.data;
+  const hydrated = useHydrated();
+  const cart = hydrated ? state.cart.data : null;
   if (state.cart.isError)
     return (
       <Alert tone="destructive">
@@ -45,8 +48,8 @@ function CartItems({ userId }: { userId: string }) {
       {cart.items.length === 0 ? (
         <div className="shop-empty">
           <p>장바구니가 비어 있어요.</p>
-          <Button asChild>
-            <Link href="/products">상품 둘러보기</Link>
+          <Button size="lg" asChild>
+            <Link href="/looks">룩북에서 골라 보기</Link>
           </Button>
         </div>
       ) : (
@@ -76,25 +79,47 @@ function CartItems({ userId }: { userId: string }) {
                     <p className="text-destructive">품절 또는 구매 불가</p>
                   )}
                 </div>
-                <Input
-                  aria-label={`${item.name} 수량`}
-                  type="number"
-                  min={1}
-                  max={Math.min(99, item.available)}
-                  value={item.quantity}
-                  disabled={state.busy}
-                  onChange={(event) => {
-                    const quantity = Number(event.target.value);
-                    if (
-                      Number.isInteger(quantity) &&
-                      quantity >= 1 &&
-                      quantity <= Math.min(99, item.available)
-                    )
-                      void state.actions.setQuantity(item.skuId, quantity);
-                  }}
-                />
+                <div className="mw-quantity">
+                  <Button
+                    variant="plain"
+                    size="none"
+                    aria-label={`${item.name} 수량 줄이기`}
+                    disabled={state.busy || item.quantity <= 1}
+                    onClick={() =>
+                      void state.actions.setQuantity(
+                        item.skuId,
+                        item.quantity - 1,
+                      )
+                    }
+                  >
+                    <MinusIcon />
+                  </Button>
+                  <output aria-label={`${item.name} 수량`}>
+                    {item.quantity}
+                  </output>
+                  <Button
+                    variant="plain"
+                    size="none"
+                    aria-label={`${item.name} 수량 늘리기`}
+                    disabled={
+                      state.busy ||
+                      item.quantity >= Math.min(99, item.available)
+                    }
+                    onClick={() =>
+                      void state.actions.setQuantity(
+                        item.skuId,
+                        item.quantity + 1,
+                      )
+                    }
+                  >
+                    <PlusIcon />
+                  </Button>
+                </div>
                 <Button
-                  variant="ghost"
+                  variant="plain"
+                  size="none"
+                  className="mw-remove"
+                  aria-label={`${item.name} 삭제`}
                   disabled={state.busy}
                   onClick={() => void state.actions.setQuantity(item.skuId, 0)}
                 >
@@ -104,11 +129,26 @@ function CartItems({ userId }: { userId: string }) {
             ))}
           </ul>
           <div className="shop-cart-total">
-            <strong>총 {cart.totalLabel}</strong>
+            <dl>
+              <div>
+                <dt>상품 금액</dt>
+                <dd>{formatMoney(cart.subtotal)}</dd>
+              </div>
+              <div>
+                <dt>배송비</dt>
+                <dd>{formatMoney(cart.shippingFee)}</dd>
+              </div>
+              <div>
+                <dt>합계</dt>
+                <dd>{cart.totalLabel}</dd>
+              </div>
+            </dl>
             {state.busy || cart.items.some((item) => !item.purchasable) ? (
-              <Button disabled>주문하기</Button>
+              <Button size="lg" disabled>
+                주문하기
+              </Button>
             ) : (
-              <Button asChild>
+              <Button size="lg" asChild>
                 <Link href="/checkout">주문하기</Link>
               </Button>
             )}

@@ -29,7 +29,10 @@ export const domain = model<DomainState>({
       state.list.data.items.find((product) => product.id === id) ??
       state.home.data?.collections
         .flatMap((section) => section.products)
-        .find((product) => product.id === id),
+        .find((product) => product.id === id) ??
+      state.home.data?.looks
+        .flatMap((look) => look.items)
+        .find((item) => item.product.id === id)?.product,
   }),
   categories: query<CategoryView[]>({
     initialData: [],

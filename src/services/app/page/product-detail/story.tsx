@@ -1,15 +1,17 @@
 "use client";
+import type { CSSProperties } from "react";
 import type { ProductView } from "@/lib/commerce";
 
 /** 구매 정보 아래로 이어지는 상세페이지. 관리자 상품 수정의 "상세페이지"에서 고치고, 비운 칸은 나오지 않는다. */
 export function Story({ detail }: { detail: ProductView["detail"] }) {
-  const { scenes, facts, table, notice } = detail;
-  if (!scenes.length && !facts.length && !table.rows.length && !notice)
+  const { scenes, facts, feel, fit, table, notice } = detail;
+  const measured = table.rows.length > 0;
+  if (!scenes.length && !facts.length && !feel.length && !measured && !notice)
     return null;
   return (
     <div className="shop-story">
       {scenes.map(({ image, title, text }, index) => (
-        <section key={image.url + index}>
+        <section key={image.url + index} className="mw-scene">
           <img
             src={image.url}
             width={image.width}
@@ -17,13 +19,39 @@ export function Story({ detail }: { detail: ProductView["detail"] }) {
             alt={title}
             loading="lazy"
           />
-          {title && <h2>{title}</h2>}
-          {text && <p>{text}</p>}
+          {(title || text) && (
+            <div>
+              {title && <h2>{title}</h2>}
+              {text && <p>{text}</p>}
+            </div>
+          )}
         </section>
       ))}
-      {table.rows.length > 0 && (
+      {feel.length > 0 && (
+        <section className="mw-feel">
+          <h2>옷감</h2>
+          <dl>
+            {feel.map(({ name, low, high, level }) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd
+                  aria-label={`${low}에서 ${high}까지 다섯 칸 중 ${level + 1}번째`}
+                >
+                  <span>{low}</span>
+                  <i
+                    aria-hidden="true"
+                    style={{ "--level": level } as CSSProperties}
+                  />
+                  <span>{high}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+      {measured && (
         <section>
-          {table.title && <h2>{table.title}</h2>}
+          <h2>{table.title}</h2>
           <div className="overflow-x-auto">
             <table>
               <thead>
@@ -47,6 +75,7 @@ export function Story({ detail }: { detail: ProductView["detail"] }) {
               </tbody>
             </table>
           </div>
+          {fit && <p className="mw-fit">{fit}</p>}
         </section>
       )}
       {facts.length > 0 && (
@@ -62,7 +91,7 @@ export function Story({ detail }: { detail: ProductView["detail"] }) {
           </dl>
         </section>
       )}
-      {notice && <p className="text-caption">{notice}</p>}
+      {notice && <p className="mw-notice">{notice}</p>}
     </div>
   );
 }

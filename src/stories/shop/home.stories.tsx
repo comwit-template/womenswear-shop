@@ -29,6 +29,34 @@ export const Sample: Story = {
   name: "견본 상점",
   parameters: { apiMock: { data: sampleStore } },
 };
+export const BuyLook: Story = {
+  name: "룩에서 바로 담기",
+  parameters: { apiMock: { data: sampleStore } },
+  play: async ({ canvasElement }) => {
+    const [look] = sampleStore.storefront.looks;
+    const [button] = await within(canvasElement).findAllByRole("button", {
+      name: `${look.title} 룩에서 옷 고르기`,
+    });
+    await userEvent.click(button);
+    const sheet = within(
+      await within(canvasElement.ownerDocument.body).findByRole("dialog"),
+    );
+    const all = await sheet.findByRole("button", { name: /치수를 고르면/ });
+    await expect(all).toBeDisabled();
+    for (const group of sheet.getAllByRole("group", { name: /치수/ })) {
+      const size = within(group)
+        .getAllByRole("button")
+        .find((item) => !(item as HTMLButtonElement).disabled);
+      if (size) await userEvent.click(size);
+    }
+    await userEvent.click(
+      await sheet.findByRole("button", { name: /모두 담기/ }),
+    );
+    await expect(
+      await sheet.findByText(new RegExp(`${look.items.length}개를 담았어요`)),
+    ).toBeVisible();
+  },
+};
 export const ProductsOnly: Story = { name: "배너 없음 · 실제 상품" };
 export const ManagedCollection: Story = {
   name: "관리자 진열",
@@ -37,6 +65,7 @@ export const ManagedCollection: Story = {
       data: {
         storefront: {
           banners: [],
+          looks: [],
           collections: [
             { title: "관리자가 등록한 진열", productIds: [product.id] },
           ],
@@ -82,21 +111,19 @@ export const ManagedBanners: Story = {
             exampleBanner("두 번째 배너", "#455749", "/products/" + product.id),
           ],
           collections: [],
+          looks: [],
         },
       },
     },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const region = within(
-      await canvas.findByRole("region", { name: "스토어 배너" }),
-    );
-    await expect(region.getAllByRole("img")).toHaveLength(2);
-    await expect(region.queryByAltText("비공개 배너")).toBeNull();
-    await userEvent.click(region.getByRole("button", { name: "다음 배너" }));
-    await expect(await region.findByText("2 / 2")).toBeVisible();
     await expect(
-      region.getByRole("link", { name: "두 번째 배너" }),
+      await canvas.findByRole("link", { name: "첫 배너" }),
+    ).toBeVisible();
+    await expect(canvas.queryByAltText("비공개 배너")).toBeNull();
+    await expect(
+      canvas.getByRole("link", { name: "두 번째 배너" }),
     ).toHaveAttribute("href", "/products/" + product.id);
   },
 };

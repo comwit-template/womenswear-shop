@@ -8,9 +8,12 @@ async function _save(input: StorefrontInput) {
   return commerceAction(async () => {
     await requireAdmin();
     const value = storefrontSchema.parse(input);
-    for (const id of new Set(
-      value.collections.flatMap((section) => section.productIds),
-    ))
+    for (const id of new Set([
+      ...value.collections.flatMap((section) => section.productIds),
+      ...value.looks.flatMap((look) =>
+        look.items.map((item) => item.productId),
+      ),
+    ]))
       await catalogRepository.findById(id);
     await storefrontRepository.save(value);
   });

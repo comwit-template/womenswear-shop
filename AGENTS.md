@@ -32,7 +32,7 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
   `src/services/app/state/source.ts` picks `src/lib/sample-shop`, and the cart and
   orders stay in the visitor's browser. There is no login or payment.
 - Until then, change products, detail pages, banners and home sections in
-  `src/lib/sample-shop/items.ts`, pictures in `public/sample/`, and the shop name and
+  `src/lib/sample-shop/items.ts` (looks included), pictures in `public/sample/`, and the shop name and
   business details in `src/lib/shop-info.ts`.
 - Before the first deployment, register `SITE_URL` with `upsert_envs` (Deploy, step 1).
   Share images need it; without it they point to `localhost`.
@@ -40,24 +40,41 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
   message below (`src/lib/setup-prompt.ts`). Keep the three copies identical.
 - **Tell a new owner where they are.** When a conversation starts without a clear task,
   or after the first request is done, say once in two short sentences that the shop is
-  running on samples with no database or photo storage yet, and give this message to copy:
+  running on samples with no database or photo storage yet, and give this message to
+  copy and fill in:
 
-  > 지금은 견본으로 열려 있는 쇼핑몰이야. 데이터베이스와 사진 저장소를 연결하고,
-  > 견본 상품과 상세페이지, 홈 배너와 진열을 관리자로 그대로 옮겨 줘.
-  > 관리자 계정과 가게 정보는 나한테 물어보고, 다 되면 실제 상점으로 바꿔서 배포해 줘.
+  > 이 사이트를 우리 브랜드에 맞게 바꿔 줘.
+  >
+  > 브랜드 이름:
+  > 파는 옷과 가격:
+  > 색과 치수, 실측:
+  > 배송비와 출고일:
+  > 교환과 반품 기준:
+  > 사업자 정보와 통신판매업 신고번호:
+  > 고객센터 연락처:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 상품을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 주문을 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SHOP_MODE=live`.
-- "DB 연동해줘", "스토리지 연동해줘", the message above, or a request to edit products in the
-  admin, start selling or take orders all mean the whole `open-shop` skill: connect both,
-  copy this sample with `pnpm seed:catalog`, prepare the admin, switch and publish.
+- That message, filled in or not, means the whole `open-shop` skill: check what was given,
+  ask for the blanks once, fit the shop to the brand, connect both resources, copy the
+  shop with `pnpm seed:catalog`, prepare the admin, switch and publish.
+- "DB 연동해줘", "스토리지 연동해줘", or a request to edit products in the admin, start
+  selling or take orders mean the same skill from its connect step, with the sample as it is.
 - Never add a second sample path or connect sample orders to payment.
 
-## First shop request
+## Looks: buying from a photo
 
-For the first storefront request in a generated project, use the `shop-setup` skill
-while it is installed. It selects a brand reference, preserves commerce/admin
-behavior, shapes the sample shop and removes only its own bootstrap files
-after successful checks. Do not run that one-time cleanup in this source repository.
+- A look is one entry of `looks` in the home document (`src/lib/storefront.ts`): photo, short
+  note, and the worn products with their place in the photo (`x`, `y` in percent) and worn
+  colour (`option`). The first six open the home; all of them are on `/looks`.
+- `src/services/app/_components/look.tsx` draws a look and `look-sheet.tsx` is the only place
+  that adds a whole look to the cart. Home, lookbook and product detail share both.
+- Choosing options goes through `src/lib/commerce/options.ts`: colour first, then sizes that
+  exist in that colour; sold out values stay visible but disabled.
+- Product photos sit on `--sage`. Change that colour and the photo backgrounds together.
+- Never write discounts, sales counts or reviews that the owner did not give.
 
 ## Development Flow
 
@@ -250,7 +267,7 @@ credentials or print secret values.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 

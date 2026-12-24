@@ -7,24 +7,30 @@ export function OrderLines({
   shippingFee,
 }: Pick<CartView, "items" | "shippingFee">) {
   return (
-    <>
+    <ul className="shop-cart-list">
       {items.map((line) => (
-        <div
-          key={line.skuId}
-          className="flex items-center justify-between gap-3 border-t border-border pt-4"
-        >
-          <span>
-            {line.name}
-            <small className="block text-muted-foreground">
+        <li key={line.skuId}>
+          {line.image && (
+            <img
+              src={line.image.thumb ?? line.image.url}
+              width={line.image.width}
+              height={line.image.height}
+              alt=""
+            />
+          )}
+          <div>
+            <h2>{line.name}</h2>
+            <p>
               {line.optionLabel} × {line.quantity}
-            </small>
-          </span>
-          <b>{formatMoney(line.unitPrice * line.quantity)}</b>
-        </div>
+            </p>
+          </div>
+          <strong>{formatMoney(line.unitPrice * line.quantity)}</strong>
+        </li>
       ))}
-      <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
-        배송비<b>{formatMoney(shippingFee)}</b>
-      </div>
-    </>
+      <li>
+        <div>배송비</div>
+        <strong>{formatMoney(shippingFee)}</strong>
+      </li>
+    </ul>
   );
 }

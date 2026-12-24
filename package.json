@@ -27,6 +27,7 @@
     "seed:catalog": "node scripts/run-server-script.mjs seed:catalog",
     "reference:generate": "node scripts/export-shop-reference.mjs",
     "reference:check": "node scripts/export-shop-reference.mjs --check",
+    "brand:icons": "node scripts/brand-icons.mjs",
     "admin:path": "node .agents/scripts/setup-admin-path.mjs",
     "validate:storybook": "tsc --project .storybook/tsconfig.json --noEmit && oxlint .storybook",
     "postinstall": "node scripts/patch-next-router.mjs",
