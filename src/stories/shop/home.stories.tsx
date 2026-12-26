@@ -35,15 +35,15 @@ export const BuyLook: Story = {
   play: async ({ canvasElement }) => {
     const [look] = sampleStore.storefront.looks;
     const [button] = await within(canvasElement).findAllByRole("button", {
-      name: `${look.title} 룩에서 옷 고르기`,
+      name: `${look.title} 착용 상품 보기`,
     });
     await userEvent.click(button);
     const sheet = within(
       await within(canvasElement.ownerDocument.body).findByRole("dialog"),
     );
-    const all = await sheet.findByRole("button", { name: /치수를 고르면/ });
+    const all = await sheet.findByRole("button", { name: /상품별 옵션/ });
     await expect(all).toBeDisabled();
-    for (const group of sheet.getAllByRole("group", { name: /치수/ })) {
+    for (const group of sheet.getAllByRole("group", { name: /사이즈/ })) {
       const size = within(group)
         .getAllByRole("button")
         .find((item) => !(item as HTMLButtonElement).disabled);
@@ -53,7 +53,9 @@ export const BuyLook: Story = {
       await sheet.findByRole("button", { name: /모두 담기/ }),
     );
     await expect(
-      await sheet.findByText(new RegExp(`${look.items.length}개를 담았어요`)),
+      await sheet.findByText(
+        new RegExp(`${look.items.length}개를 장바구니에 담았습니다`),
+      ),
     ).toBeVisible();
   },
 };

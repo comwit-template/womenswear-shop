@@ -176,6 +176,22 @@
 :is(.mw-rail, .mw-looks > ul, .mw-worn-in > ul) > li {
   min-width: min-content;
 }
+.mw-look {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 6px;
+}
+.mw-open-look {
+  min-height: 32px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mw-look > :is(.mw-photo, ul) {
+  width: 100%;
+}
 .mw-look h3 {
   display: flex;
   align-items: baseline;
@@ -519,7 +535,7 @@
 }
 .mw-order .mw-option legend {
   float: left;
-  width: 42px;
+  width: 56px;
   margin: 0;
   line-height: 38px;
 }
@@ -745,7 +761,7 @@
   gap: 8px;
 }
 .shop-purchase-actions > * {
-  flex: 1;
+  flex: 1 0 auto;
 }
 .shop-added {
   font-size: 14px;
@@ -976,7 +992,7 @@
   font-size: 14px;
 }
 .mw-order-page dt {
-  flex: 0 0 88px;
+  flex: 0 0 96px;
   color: var(--muted-foreground);
 }
 .shop-order-list {
@@ -1092,6 +1108,15 @@
     --w: 66;
     --top: 11;
   }
+  .mw-open-look {
+    order: 1;
+    min-height: 40px;
+    font-size: 14px;
+  }
+  .mw-look > ul {
+    order: 2;
+    margin-top: 0;
+  }
   .mw-look h3 {
     margin-bottom: 9px;
   }
@@ -1173,7 +1198,7 @@
     width: calc(100% + 40px);
     margin-inline: -20px;
   }
-  .mw-looks > ul > li[data-wide] :is(h3, ul) {
+  .mw-looks > ul > li[data-wide] :is(h3, ul, .mw-open-look) {
     padding-inline: 20px;
   }
   :is(.mw-looks, .mw-worn-in) .mw-look li img {
@@ -1188,12 +1213,22 @@
     display: none;
   }
   .mw-order li {
-    grid-template-columns: 84px minmax(0, 1fr) auto;
-    gap: 14px;
-    padding: 16px 0;
+    grid-template-columns: clamp(60px, 21vw, 84px) minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 11px 0;
   }
   .mw-order li img {
-    width: 84px;
+    width: 100%;
+  }
+  .mw-order li > button {
+    padding-inline: 9px;
+  }
+  .mw-order li .mw-size {
+    min-width: 42px;
+    padding-inline: 8px;
+  }
+  .mw-order-total button {
+    min-width: 0;
   }
   .mw-order-total {
     flex-direction: column;
@@ -1318,6 +1353,9 @@
     grid-template-columns: 84px 1fr auto;
     gap: 4px 14px;
     align-items: start;
+  }
+  .shop-checkout p {
+    word-break: keep-all;
   }
   .shop-cart-list > li img {
     width: 84px;

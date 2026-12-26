@@ -35,6 +35,16 @@ export function Look({
         {note && <b>{note}</b>}
         <span>{title}</span>
       </h3>
+      <Button
+        variant="plain"
+        size="none"
+        className="mw-open-look"
+        aria-label={`${title} 착용 상품 보기`}
+        aria-haspopup="dialog"
+        onClick={() => onPick(look)}
+      >
+        착용 상품 보기
+      </Button>
       <div className="mw-photo">
         <Button
           variant="plain"

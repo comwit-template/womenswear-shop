@@ -25,34 +25,44 @@ export function OptionPicker({
   const groups = optionGroups(product).filter(
     ({ values }) => !compact || values.length > 1,
   );
-  return groups.map(({ name, values }) => (
-    <fieldset key={name} className="mw-option">
-      <legend>
-        {name}
-        <span>{choice[name] ?? "골라 주세요"}</span>
-      </legend>
-      <div>
-        {values.map((value) => {
-          const color = product.detail.swatches.find(
-            (swatch) => swatch.value === value,
-          )?.color;
-          const available = canChoose(product, choice, name, value);
-          return (
-            <Button
-              key={value}
-              variant="plain"
-              size="none"
-              className={color ? "mw-swatch" : "mw-size"}
-              aria-label={`${name} ${value}${available ? "" : " 품절"}`}
-              aria-pressed={choice[name] === value}
-              disabled={!available}
-              onClick={() => onChange(choose(product, choice, name, value))}
-            >
-              {color ? <span style={{ background: color }} /> : value}
-            </Button>
-          );
-        })}
-      </div>
-    </fieldset>
-  ));
+  return groups.map(({ name, values }) => {
+    const soldOut = values.filter(
+      (value) => !canChoose(product, choice, name, value),
+    );
+    return (
+      <fieldset key={name} className="mw-option">
+        <legend>
+          {name}
+          <span>{choice[name] ?? "선택해 주세요"}</span>
+        </legend>
+        <div>
+          {values.map((value) => {
+            const color = product.detail.swatches.find(
+              (swatch) => swatch.value === value,
+            )?.color;
+            const available = !soldOut.includes(value);
+            return (
+              <Button
+                key={value}
+                variant="plain"
+                size="none"
+                className={color ? "mw-swatch" : "mw-size"}
+                aria-label={`${name} ${value}${available ? "" : " 품절"}`}
+                aria-pressed={choice[name] === value}
+                disabled={!available}
+                onClick={() => onChange(choose(product, choice, name, value))}
+              >
+                {color ? <span style={{ background: color }} /> : value}
+              </Button>
+            );
+          })}
+        </div>
+        {soldOut.length > 0 && (
+          <p className="mt-1 text-caption text-soft-foreground">
+            {soldOut.join(", ")} 품절
+          </p>
+        )}
+      </fieldset>
+    );
+  });
 }

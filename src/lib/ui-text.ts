@@ -208,7 +208,7 @@ export const storefrontText = {
   noLooks: "아직 올린 룩이 없어요.",
   previousLook: "이전 룩",
   nextLook: "다음 룩",
-  wornIn: "이 옷을 입은 룩",
+  wornIn: "이 상품을 활용한 코디",
   pages: {
     home: "홈",
     products: "상품 목록",
@@ -223,6 +223,6 @@ export const storefrontText = {
     orders: "주문 내역",
     "order-detail": "주문 상세",
   },
-  empty: "표시할 상품이 없습니다.",
-  newArrivals: "새 상품",
+  empty: "조건에 맞는 상품이 없습니다.",
+  newArrivals: "신상품",
 } as const;

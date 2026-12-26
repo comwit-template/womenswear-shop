@@ -51,13 +51,18 @@ function LookOrder({ look, productId }: Picked) {
     error: state.error,
     actions: state.actions,
   }));
-  const [choices, setChoices] = useState(() =>
+  const [initialChoices] = useState(() =>
     Object.fromEntries(
       look.items.map(({ product, option }) => [
         product.id,
         firstChoice(product, option),
       ]),
     ),
+  );
+  const [choices, setChoices] = useState(initialChoices);
+  const hasWornColors = look.items.every(
+    ({ product, option }) =>
+      option && Object.values(initialChoices[product.id]).includes(option),
   );
   const [added, setAdded] = useState<string[]>([]);
   // 누른 옷을 맨 앞에 둔다.
@@ -72,7 +77,8 @@ function LookOrder({ look, productId }: Picked) {
   );
   const ready = skus.length > 0 && skus.length === buyable.length;
 
-  const done = ready && skus.every((sku) => added.includes(sku.id));
+  const remaining = skus.filter((sku) => !added.includes(sku.id));
+  const done = ready && remaining.length === 0;
 
   async function add(list: SkuView[]) {
     for (const sku of list) {
@@ -93,9 +99,10 @@ function LookOrder({ look, productId }: Picked) {
         />
         <div>
           <header>
-            <BottomSheetTitle>{look.title} 룩</BottomSheetTitle>
+            <BottomSheetTitle>{look.title} · 착용 상품</BottomSheetTitle>
             <BottomSheetDescription>
-              사진에서 입은 색을 먼저 골라 두었어요.
+              {hasWornColors ? "모델 착용 색상을 미리 선택했습니다. " : ""}
+              옵션을 선택해 주세요.
             </BottomSheetDescription>
           </header>
           <ul>
@@ -104,6 +111,11 @@ function LookOrder({ look, productId }: Picked) {
               const sku = chosenSku(product, choice);
               const image = choiceImage(product, choice);
               const soldOut = isSoldOut(product);
+              const addLabel = soldOut
+                ? "품절"
+                : sku && added.includes(sku.id)
+                  ? "+1 담기"
+                  : "담기";
               return (
                 <li key={product.id}>
                   <Link
@@ -122,7 +134,7 @@ function LookOrder({ look, productId }: Picked) {
                   <div>
                     <h3>{product.name}</h3>
                     <p>
-                      {product.priceLabel}
+                      {sku?.priceLabel ?? product.priceLabel}
                       <span>
                         {
                           product.detail.swatches.find(({ value }) =>
@@ -143,15 +155,11 @@ function LookOrder({ look, productId }: Picked) {
                   <Button
                     size="sm"
                     variant="outline"
-                    aria-label={`${product.name} 담기`}
+                    aria-label={`${product.name} ${addLabel}`}
                     disabled={!me || !sku || cart.busy}
                     onClick={() => sku && void add([sku])}
                   >
-                    {soldOut
-                      ? "품절"
-                      : sku && added.includes(sku.id)
-                        ? "담았어요"
-                        : "담기"}
+                    {addLabel}
                   </Button>
                 </li>
               );
@@ -163,7 +171,7 @@ function LookOrder({ look, productId }: Picked) {
         {cart.error && <Alert tone="destructive">{cart.error}</Alert>}
         {added.length > 0 && (
           <p role="status">
-            {added.length}개를 담았어요.
+            {added.length}개를 장바구니에 담았습니다.
             {!done && (
               <>
                 {" "}
@@ -180,11 +188,13 @@ function LookOrder({ look, productId }: Picked) {
           <Button
             size="lg"
             disabled={!ready || cart.busy}
-            onClick={() => void add(skus)}
+            onClick={() => void add(remaining)}
           >
-            {ready
-              ? `${skus.length}개 모두 담기 · ${formatMoney(skus.reduce((sum, sku) => sum + sku.price, 0))}`
-              : "치수를 고르면 한 번에 담아요"}
+            {!buyable.length
+              ? "품절"
+              : ready
+                ? `${remaining.length < skus.length ? "남은 " : ""}${remaining.length}개 모두 담기 · ${formatMoney(remaining.reduce((sum, sku) => sum + sku.price, 0))}`
+                : "상품별 옵션을 선택해 주세요"}
           </Button>
         ) : (
           <Button size="lg" asChild>

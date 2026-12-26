@@ -73,11 +73,11 @@ export const items: SampleItem[] = [
     category: "outer",
     price: 189000,
     description:
-      "한 번 씻어 힘을 뺀 면 트렌치예요. 단추를 숨겨 앞이 조용하고, 허리끈은 뒤로 묶어 두기 좋아요.",
+      "한 번 세탁해 부드러운 면 트렌치코트입니다. 겉에서 앞단추가 보이지 않고 허리끈은 뒤로 묶을 수 있습니다.",
     images: ["trench.webp", "trench-worn.webp"],
     options: [
-      { name: "색", values: ["카키 세이지"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["카키 세이지"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     swatches: [
       { value: "카키 세이지", color: "#88896f", image: "trench.webp" },
@@ -85,24 +85,24 @@ export const items: SampleItem[] = [
     scenes: [
       {
         image: "trench-detail.webp",
-        title: "씻어서 부드러운 면 트윌",
-        text: "처음부터 오래 입은 것처럼 결이 풀려 있어요.",
+        title: "면 트윌과 소매 안감",
+        text: "몸판에는 안감이 없고 소매에만 안감을 덧댔습니다.",
       },
     ],
-    fit: "모델 키 168cm, 1 치수를 입었어요.",
+    fit: "모델 168cm · 착용 사이즈 1",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 0 },
       { name: "두께", low: "얇음", high: "도톰함", level: 2 },
-      { name: "신축", low: "없음", high: "좋음", level: 0 },
+      { name: "신축성", low: "없음", high: "좋음", level: 0 },
     ],
     facts: [
-      ["겉감", "면 100% (견본)"],
+      ["겉감", "면 100%"],
       ["안감", "몸판 없음, 소매 안감 있음"],
       ["세탁", "드라이클리닝"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨", "소매"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨", "소매"],
       rows: [
         ["1", "104", "58", "45", "60"],
         ["2", "106", "61", "46.5", "61"],
@@ -116,11 +116,11 @@ export const items: SampleItem[] = [
     category: "top",
     price: 98000,
     description:
-      "단추를 다 채우면 스웨터처럼 입는 가디건이에요. 작은 자개 단추 여섯 개를 달았어요.",
+      "작은 자개 단추 여섯 개를 모두 채우면 라운드넥 스웨터처럼 입을 수 있습니다.",
     images: ["cardigan.webp", "cardigan-worn.webp", "cardigan-2.webp"],
     options: [
-      { name: "색", values: ["세이지", "먹색"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["세이지", "먹색"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     swatches: [
       { value: "세이지", color: "#8b9883", image: "cardigan.webp" },
@@ -129,23 +129,23 @@ export const items: SampleItem[] = [
     scenes: [
       {
         image: "cardigan-detail.webp",
-        title: "보풀이 순한 램스울",
-        text: "맨살에 닿아도 덜 까슬한 실이에요.",
+        title: "램스울 혼방",
+        text: "램스울에 나일론을 20% 섞어 짠 도톰한 니트입니다.",
       },
     ],
-    fit: "모델 키 168cm, 1 치수를 입었어요.",
+    fit: "모델 168cm · 착용 사이즈 1",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 1 },
       { name: "두께", low: "얇음", high: "도톰함", level: 3 },
-      { name: "신축", low: "없음", high: "좋음", level: 3 },
+      { name: "신축성", low: "없음", high: "좋음", level: 3 },
     ],
     facts: [
-      ["소재", "울 80%, 나일론 20% (견본)"],
+      ["소재", "울 80%, 나일론 20%"],
       ["세탁", "찬물 손세탁, 그늘에서 말리기"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨", "소매"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨", "소매"],
       rows: [
         ["1", "58", "52", "48", "55"],
         ["2", "60", "55", "49.5", "56"],
@@ -159,28 +159,28 @@ export const items: SampleItem[] = [
     category: "top",
     price: 48000,
     description:
-      "가는 먹색 줄이 고르게 지나가는 긴팔 티예요. 목이 넓지 않아 한 장만 입기 좋아요.",
+      "가는 먹색 줄무늬가 있는 긴팔 티셔츠입니다. 보트넥의 폭이 좁아 단독으로 입기 좋습니다.",
     images: ["stripe.webp", "stripe-worn.webp"],
     options: [
-      { name: "색", values: ["생지 줄무늬"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["생지 줄무늬"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     swatches: [
       { value: "생지 줄무늬", color: "#e2dcd0", image: "stripe.webp" },
     ],
-    fit: "모델 키 168cm, 1 치수를 입었어요.",
+    fit: "모델 168cm · 착용 사이즈 1",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 1 },
       { name: "두께", low: "얇음", high: "도톰함", level: 2 },
-      { name: "신축", low: "없음", high: "좋음", level: 2 },
+      { name: "신축성", low: "없음", high: "좋음", level: 2 },
     ],
     facts: [
-      ["소재", "면 100% (견본)"],
+      ["소재", "면 100%"],
       ["세탁", "세탁기 가능, 뒤집어 빨기"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨", "소매"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨", "소매"],
       rows: [
         ["1", "60", "51", "46", "54"],
         ["2", "62", "54", "47.5", "55"],
@@ -194,33 +194,33 @@ export const items: SampleItem[] = [
     category: "bottom",
     price: 94000,
     description:
-      "물을 여러 번 뺀 옅은 청바지예요. 통이 곧아 로퍼에도 운동화에도 맞아요.",
+      "여러 번 워싱한 연청 데님입니다. 허벅지부터 밑단까지 일자로 떨어져 로퍼와 운동화에 모두 잘 어울립니다.",
     images: ["denim.webp", "denim-worn.webp"],
     options: [
-      { name: "색", values: ["옅은 청색"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["옅은 청색"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     swatches: [{ value: "옅은 청색", color: "#82919d", image: "denim.webp" }],
     scenes: [
       {
         image: "denim-detail.webp",
-        title: "물 빠진 코튼 데님",
-        text: "늘어나지 않는 원단이라 입을수록 몸에 맞아요.",
+        title: "면 100% 데님",
+        text: "신축성이 없는 원단입니다. 평소 입는 청바지와 허리 단면을 비교해 보세요.",
       },
     ],
-    fit: "모델 키 168cm, 1 치수를 입었어요.",
+    fit: "모델 168cm · 착용 사이즈 1",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 0 },
       { name: "두께", low: "얇음", high: "도톰함", level: 3 },
-      { name: "신축", low: "없음", high: "좋음", level: 0 },
+      { name: "신축성", low: "없음", high: "좋음", level: 0 },
     ],
     facts: [
-      ["소재", "면 100% (견본)"],
+      ["소재", "면 100%"],
       ["세탁", "뒤집어서 찬물 세탁"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "허리 단면", "허벅지 단면", "밑단 단면"],
+      columns: ["사이즈", "총장", "허리 단면", "허벅지 단면", "밑단 단면"],
       rows: [
         ["1", "98", "33.5", "29", "20"],
         ["2", "100", "36", "30.5", "21"],
@@ -234,11 +234,11 @@ export const items: SampleItem[] = [
     category: "outer",
     price: 128000,
     description:
-      "엉덩이를 살짝 덮는 네모난 재킷이에요. 큰 주머니 두 개에 휴대폰과 장갑이 넉넉히 들어가요.",
+      "엉덩이를 살짝 덮는 박시한 재킷입니다. 휴대폰과 장갑을 넣을 수 있는 큰 주머니가 두 개 있습니다.",
     images: ["jacket.webp", "jacket-worn.webp", "jacket-2.webp"],
     options: [
-      { name: "색", values: ["먹색", "생지"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["먹색", "생지"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     soldOut: ["생지/3"],
     swatches: [
@@ -249,23 +249,23 @@ export const items: SampleItem[] = [
       {
         image: "jacket-detail.webp",
         title: "탄탄한 면 트윌",
-        text: "단추를 풀면 셔츠처럼, 채우면 겉옷처럼 입어요.",
+        text: "신축성이 없는 도톰한 면 소재입니다.",
       },
     ],
-    fit: "모델 키 165cm, 2 치수를 입었어요.",
+    fit: "모델 165cm · 착용 사이즈 2",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 0 },
       { name: "두께", low: "얇음", high: "도톰함", level: 3 },
-      { name: "신축", low: "없음", high: "좋음", level: 0 },
+      { name: "신축성", low: "없음", high: "좋음", level: 0 },
     ],
     facts: [
-      ["겉감", "면 100% (견본)"],
+      ["겉감", "면 100%"],
       ["안감", "없음"],
       ["세탁", "찬물 손세탁, 그늘에서 말리기"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨", "소매"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨", "소매"],
       rows: [
         ["1", "64", "55", "46", "57"],
         ["2", "66", "58", "47.5", "58"],
@@ -279,34 +279,34 @@ export const items: SampleItem[] = [
     category: "bottom",
     price: 92000,
     description:
-      "잔주름이 끝까지 이어지는 긴 치마예요. 허리가 밴드라 앉아 있기 편해요.",
+      "허리부터 밑단까지 잔주름을 넣은 롱 스커트입니다. 허리 밴드가 늘어나 앉을 때도 편합니다.",
     images: ["skirt.webp", "skirt-worn.webp"],
     options: [
-      { name: "색", values: ["회녹색"] },
-      { name: "치수", values: ["1", "2"] },
+      { name: "색상", values: ["회녹색"] },
+      { name: "사이즈", values: ["1", "2"] },
     ],
     swatches: [{ value: "회녹색", color: "#7d8878", image: "skirt.webp" }],
     scenes: [
       {
         image: "skirt-detail.webp",
-        title: "다리지 않는 잔주름",
-        text: "접어 넣어도 주름이 그대로 남아요.",
+        title: "크링클 원단",
+        text: "접어서 보관해도 잔주름이 남습니다.",
       },
     ],
-    fit: "모델 키 165cm, 2 치수를 입었어요.",
+    fit: "모델 165cm · 착용 사이즈 2",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 1 },
       { name: "두께", low: "얇음", high: "도톰함", level: 1 },
-      { name: "신축", low: "없음", high: "좋음", level: 3 },
+      { name: "신축성", low: "없음", high: "좋음", level: 3 },
     ],
     facts: [
-      ["소재", "폴리에스터 100% (견본)"],
+      ["소재", "폴리에스터 100%"],
       ["안감", "있음"],
       ["세탁", "망에 넣어 찬물 세탁"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "허리 단면"],
+      columns: ["사이즈", "총장", "허리 단면"],
       rows: [
         ["1", "84", "31"],
         ["2", "86", "34"],
@@ -319,11 +319,11 @@ export const items: SampleItem[] = [
     category: "top",
     price: 112000,
     description:
-      "어깨가 편안하게 떨어지는 스웨터예요. 밑단 시보리가 넓어 바지에 넣지 않아도 단정해요.",
+      "어깨선을 낮추고 밑단에 넓은 시보리를 넣었습니다. 바지 밖으로 꺼내 입어도 밑단이 허리를 잡아 줍니다.",
     images: ["boat.webp", "boat-worn.webp", "boat-2.webp"],
     options: [
-      { name: "색", values: ["오트밀", "이끼"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["오트밀", "이끼"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     swatches: [
       { value: "오트밀", color: "#c0b29e", image: "boat.webp" },
@@ -332,23 +332,23 @@ export const items: SampleItem[] = [
     scenes: [
       {
         image: "boat-detail.webp",
-        title: "두 겹으로 짠 울",
-        text: "가볍지만 바람 부는 날에도 든든해요.",
+        title: "두 겹으로 짠 울 혼방 니트",
+        text: "울 70%에 아크릴 30%를 섞어 도톰하게 짰습니다.",
       },
     ],
-    fit: "모델 키 168cm, 1 치수를 입었어요.",
+    fit: "모델 168cm · 착용 사이즈 1",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 0 },
       { name: "두께", low: "얇음", high: "도톰함", level: 4 },
-      { name: "신축", low: "없음", high: "좋음", level: 2 },
+      { name: "신축성", low: "없음", high: "좋음", level: 2 },
     ],
     facts: [
-      ["소재", "울 70%, 아크릴 30% (견본)"],
+      ["소재", "울 70%, 아크릴 30%"],
       ["세탁", "찬물 손세탁, 그늘에서 말리기"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨", "소매"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨", "소매"],
       rows: [
         ["1", "59", "54", "50", "53"],
         ["2", "61", "57", "51.5", "54"],
@@ -362,17 +362,17 @@ export const items: SampleItem[] = [
     category: "goods",
     price: 134000,
     description:
-      "장식을 덜어 낸 낮은 로퍼예요. 뒤축이 부드러워 양말 없이도 덜 쓸려요.",
+      "굽 높이가 1.5cm인 소가죽 로퍼입니다. 맨발에 닿는 뒤축은 부드럽게 마감했습니다.",
     images: ["loafer.webp", "loafer-worn.webp"],
     options: [
-      { name: "색", values: ["검정"] },
-      { name: "치수", values: ["230", "235", "240", "245", "250"] },
+      { name: "색상", values: ["검정"] },
+      { name: "사이즈", values: ["230", "235", "240", "245", "250"] },
     ],
     soldOut: ["검정/230"],
     swatches: [{ value: "검정", color: "#2c2b2a", image: "loafer.webp" }],
-    fit: "반 치수는 큰 쪽을 권해요.",
+    fit: "두 사이즈 사이에서 고민한다면 큰 쪽을 권합니다.",
     facts: [
-      ["겉감", "소가죽 (견본)"],
+      ["겉감", "소가죽"],
       ["굽", "1.5cm"],
       ["손질", "마른 천으로 닦기"],
     ],
@@ -383,11 +383,11 @@ export const items: SampleItem[] = [
     category: "top",
     price: 72000,
     description:
-      "품을 넉넉하게 잡은 셔츠예요. 다림질하지 않아도 구김이 자연스러워요.",
+      "품이 넉넉한 면 셔츠입니다. 다림질 없이 자연스러운 구김을 살려 입기 좋습니다.",
     images: ["shirt.webp", "shirt-worn.webp", "shirt-2.webp"],
     options: [
-      { name: "색", values: ["오프화이트", "하늘"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["오프화이트", "하늘"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     swatches: [
       { value: "오프화이트", color: "#eae8e3", image: "shirt.webp" },
@@ -396,23 +396,23 @@ export const items: SampleItem[] = [
     scenes: [
       {
         image: "shirt-detail.webp",
-        title: "한 번 씻은 포플린",
-        text: "빳빳함을 덜어 첫날부터 편하게 입어요.",
+        title: "워싱 포플린",
+        text: "얇은 면 포플린을 한 번 세탁해 빳빳함을 줄였습니다.",
       },
     ],
-    fit: "모델 키 165cm, 2 치수를 입었어요.",
+    fit: "모델 165cm · 착용 사이즈 2",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 2 },
       { name: "두께", low: "얇음", high: "도톰함", level: 1 },
-      { name: "신축", low: "없음", high: "좋음", level: 0 },
+      { name: "신축성", low: "없음", high: "좋음", level: 0 },
     ],
     facts: [
-      ["소재", "면 100% (견본)"],
+      ["소재", "면 100%"],
       ["세탁", "세탁기 가능, 망에 넣기"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨", "소매"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨", "소매"],
       rows: [
         ["1", "76", "60", "53", "56"],
         ["2", "78", "63", "54.5", "57"],
@@ -426,11 +426,11 @@ export const items: SampleItem[] = [
     category: "bottom",
     price: 86000,
     description:
-      "허리는 높게, 통은 곧고 넓게 떨어지는 바지예요. 앞주름을 하나만 잡았어요.",
+      "앞주름을 하나 잡은 하이웨이스트 치노 팬츠입니다. 통이 넓고 밑단까지 일자로 떨어집니다.",
     images: ["chino.webp", "chino-worn.webp", "chino-2.webp"],
     options: [
-      { name: "색", values: ["돌색", "먹색"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["돌색", "먹색"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     soldOut: ["돌색/1"],
     swatches: [
@@ -441,22 +441,22 @@ export const items: SampleItem[] = [
       {
         image: "chino-detail.webp",
         title: "손질이 쉬운 면 트윌",
-        text: "세탁기로 빨고 털어 널면 그대로 입어요.",
+        text: "세탁기로 세탁한 뒤 가볍게 털어 널어 주세요.",
       },
     ],
-    fit: "모델 키 168cm, 1 치수를 입었어요.",
+    fit: "모델 168cm · 착용 사이즈 1",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 1 },
       { name: "두께", low: "얇음", high: "도톰함", level: 2 },
-      { name: "신축", low: "없음", high: "좋음", level: 0 },
+      { name: "신축성", low: "없음", high: "좋음", level: 0 },
     ],
     facts: [
-      ["소재", "면 100% (견본)"],
+      ["소재", "면 100%"],
       ["세탁", "세탁기 가능"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "허리 단면", "허벅지 단면", "밑단 단면"],
+      columns: ["사이즈", "총장", "허리 단면", "허벅지 단면", "밑단 단면"],
       rows: [
         ["1", "101", "33", "32", "25"],
         ["2", "103", "35.5", "33.5", "26"],
@@ -470,35 +470,35 @@ export const items: SampleItem[] = [
     category: "outer",
     price: 268000,
     description:
-      "단추 세 개로 여미는 긴 코트예요. 어깨선을 내려 안에 도톰한 니트를 입어도 편해요.",
+      "단추 세 개로 여미는 울 혼방 코트입니다. 어깨선을 낮춰 도톰한 니트 위에 입어도 여유가 있습니다.",
     images: ["coat.webp", "coat-worn.webp"],
     options: [
-      { name: "색", values: ["오트밀"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["오트밀"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     soldOut: ["오트밀/1"],
     swatches: [{ value: "오트밀", color: "#a2978a", image: "coat.webp" }],
     scenes: [
       {
         image: "coat-detail.webp",
-        title: "빗질해 결을 눕힌 울",
-        text: "바람이 차가워지는 날부터 꺼내 입어요.",
+        title: "브러시드 울 혼방",
+        text: "겉감의 결을 한 방향으로 빗어 정리하고 안감을 덧댔습니다.",
       },
     ],
-    fit: "모델 키 165cm, 2 치수를 입었어요.",
+    fit: "모델 165cm · 착용 사이즈 2",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 0 },
       { name: "두께", low: "얇음", high: "도톰함", level: 4 },
-      { name: "신축", low: "없음", high: "좋음", level: 0 },
+      { name: "신축성", low: "없음", high: "좋음", level: 0 },
     ],
     facts: [
-      ["겉감", "울 60%, 폴리에스터 40% (견본)"],
+      ["겉감", "울 60%, 폴리에스터 40%"],
       ["안감", "있음"],
       ["세탁", "드라이클리닝"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨", "소매"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨", "소매"],
       rows: [
         ["1", "112", "57", "47", "58"],
         ["2", "114", "60", "48.5", "59"],
@@ -512,11 +512,11 @@ export const items: SampleItem[] = [
     category: "dress",
     price: 148000,
     description:
-      "허리를 조이지 않고 곧게 떨어지는 니트 원피스예요. 코트 안에 입기 좋은 두께예요.",
+      "허리를 조이지 않고 일자로 떨어지는 니트 원피스입니다. 도톰하고 신축성이 있어 코트 안에 입기 좋습니다.",
     images: ["knit-dress.webp", "knit-dress-worn.webp"],
     options: [
-      { name: "색", values: ["오트 그레이"] },
-      { name: "치수", values: ["1", "2"] },
+      { name: "색상", values: ["오트 그레이"] },
+      { name: "사이즈", values: ["1", "2"] },
     ],
     soldOut: ["오트 그레이/2"],
     swatches: [
@@ -526,22 +526,22 @@ export const items: SampleItem[] = [
       {
         image: "knit-dress-detail.webp",
         title: "촘촘한 골지",
-        text: "무릎이 덜 나오게 촘촘하게 짰어요.",
+        text: "무릎 부분이 덜 늘어나도록 촘촘히 짰습니다.",
       },
     ],
-    fit: "모델 키 165cm, 2 치수를 입었어요.",
+    fit: "모델 165cm · 착용 사이즈 2",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 1 },
       { name: "두께", low: "얇음", high: "도톰함", level: 3 },
-      { name: "신축", low: "없음", high: "좋음", level: 3 },
+      { name: "신축성", low: "없음", high: "좋음", level: 3 },
     ],
     facts: [
-      ["소재", "울 50%, 레이온 50% (견본)"],
+      ["소재", "울 50%, 레이온 50%"],
       ["세탁", "드라이클리닝"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨", "소매"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨", "소매"],
       rows: [
         ["1", "115", "46", "40", "58"],
         ["2", "117", "50", "42", "59"],
@@ -554,29 +554,29 @@ export const items: SampleItem[] = [
     category: "top",
     price: 59000,
     description:
-      "재킷이나 베스트 안에 입는 얇은 터틀넥이에요. 목을 한 번 접어 입어요.",
+      "재킷이나 베스트 안에 받쳐 입기 좋은 얇은 메리노 울 니트입니다. 목은 한 번 접어 입는 길이입니다.",
     images: ["turtle.webp", "turtle-worn.webp", "turtle-2.webp"],
     options: [
-      { name: "색", values: ["생지", "먹색"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["생지", "먹색"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     swatches: [
       { value: "생지", color: "#d9cebf", image: "turtle.webp" },
       { value: "먹색", color: "#464746", image: "turtle-2.webp" },
     ],
-    fit: "모델 키 165cm, 2 치수를 입었어요.",
+    fit: "모델 165cm · 착용 사이즈 2",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 2 },
       { name: "두께", low: "얇음", high: "도톰함", level: 1 },
-      { name: "신축", low: "없음", high: "좋음", level: 4 },
+      { name: "신축성", low: "없음", high: "좋음", level: 4 },
     ],
     facts: [
-      ["소재", "메리노 울 100% (견본)"],
+      ["소재", "메리노 울 100%"],
       ["세탁", "찬물 손세탁, 그늘에서 말리기"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨", "소매"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨", "소매"],
       rows: [
         ["1", "60", "43", "37", "59"],
         ["2", "61.5", "46", "38.5", "60"],
@@ -589,35 +589,34 @@ export const items: SampleItem[] = [
     name: "크리즈 울 슬랙스",
     category: "bottom",
     price: 118000,
-    description:
-      "가운데 줄을 잡아 둔 울 바지예요. 집에서도 밖에서도 단정하게 입어요.",
+    description: "바지 앞면 중앙에 세로 주름을 잡은 울 혼방 슬랙스입니다.",
     images: ["slacks.webp", "slacks-worn.webp"],
     options: [
-      { name: "색", values: ["차콜"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["차콜"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     swatches: [{ value: "차콜", color: "#454443", image: "slacks.webp" }],
     scenes: [
       {
         image: "slacks-detail.webp",
-        title: "가볍게 떨어지는 울",
-        text: "주름이 가도 걸어 두면 금방 펴져요.",
+        title: "울 혼방 원단",
+        text: "입고 난 뒤 옷걸이에 걸어 두면 잔주름이 자연스럽게 펴집니다.",
       },
     ],
-    fit: "모델 키 165cm, 2 치수를 입었어요.",
+    fit: "모델 165cm · 착용 사이즈 2",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 0 },
       { name: "두께", low: "얇음", high: "도톰함", level: 2 },
-      { name: "신축", low: "없음", high: "좋음", level: 1 },
+      { name: "신축성", low: "없음", high: "좋음", level: 1 },
     ],
     facts: [
-      ["소재", "울 55%, 폴리에스터 45% (견본)"],
+      ["소재", "울 55%, 폴리에스터 45%"],
       ["안감", "무릎까지"],
       ["세탁", "드라이클리닝"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "허리 단면", "허벅지 단면", "밑단 단면"],
+      columns: ["사이즈", "총장", "허리 단면", "허벅지 단면", "밑단 단면"],
       rows: [
         ["1", "102", "33", "31", "23"],
         ["2", "104", "35.5", "32.5", "24"],
@@ -631,12 +630,12 @@ export const items: SampleItem[] = [
     category: "goods",
     price: 58000,
     description:
-      "두꺼운 캔버스로 만든 둥근 가방이에요. 책 한 권과 물병, 얇은 가디건이 들어가요.",
+      "책 한 권과 물병, 얇은 가디건을 함께 넣을 수 있는 숄더백입니다. 두꺼운 면 캔버스로 둥글게 만들었습니다.",
     images: ["bag.webp", "bag-worn.webp"],
-    options: [{ name: "색", values: ["생지"] }],
+    options: [{ name: "색상", values: ["생지"] }],
     swatches: [{ value: "생지", color: "#d9cbb6", image: "bag.webp" }],
     facts: [
-      ["소재", "면 100% (견본)"],
+      ["소재", "면 100%"],
       ["크기", "폭 42 × 높이 34 × 바닥 12cm"],
       ["세탁", "얼룩만 닦아 내기"],
     ],
@@ -647,33 +646,33 @@ export const items: SampleItem[] = [
     category: "top",
     price: 84000,
     description:
-      "깃을 세운 블라우스예요. 어깨 아래에 잔주름을 넣어 품이 둥글게 떨어져요.",
+      "깃을 세우고 어깨 아래에 잔주름을 잡아 품에 여유를 준 블라우스입니다.",
     images: ["blouse.webp", "blouse-worn.webp"],
     options: [
-      { name: "색", values: ["생지"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["생지"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     swatches: [{ value: "생지", color: "#dbd1be", image: "blouse.webp" }],
     scenes: [
       {
         image: "blouse-detail.webp",
         title: "두 겹 면 거즈",
-        text: "몸에 붙지 않아 조금 더운 날에도 입어요.",
+        text: "얇고 몸에 달라붙지 않는 원단입니다. 비침이 있어 이너와 함께 입기 좋습니다.",
       },
     ],
-    fit: "모델 키 165cm, 2 치수를 입었어요.",
+    fit: "모델 165cm · 착용 사이즈 2",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 3 },
       { name: "두께", low: "얇음", high: "도톰함", level: 1 },
-      { name: "신축", low: "없음", high: "좋음", level: 0 },
+      { name: "신축성", low: "없음", high: "좋음", level: 0 },
     ],
     facts: [
-      ["소재", "면 100% (견본)"],
+      ["소재", "면 100%"],
       ["세탁", "찬물 단독 손세탁"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨", "소매"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨", "소매"],
       rows: [
         ["1", "66", "56", "43", "58"],
         ["2", "68", "59", "44.5", "59"],
@@ -687,33 +686,33 @@ export const items: SampleItem[] = [
     category: "dress",
     price: 138000,
     description:
-      "단추를 풀면 얇은 겉옷처럼도 입는 원피스예요. 같은 천으로 만든 끈을 드려요.",
+      "단추를 열면 가벼운 겉옷으로도 입을 수 있습니다. 원피스와 같은 원단으로 만든 허리끈이 포함됩니다.",
     images: ["shirt-dress.webp", "shirt-dress-worn.webp"],
     options: [
-      { name: "색", values: ["먹색"] },
-      { name: "치수", values: ["1", "2"] },
+      { name: "색상", values: ["먹색"] },
+      { name: "사이즈", values: ["1", "2"] },
     ],
     swatches: [{ value: "먹색", color: "#454648", image: "shirt-dress.webp" }],
     scenes: [
       {
         image: "shirt-dress-detail.webp",
-        title: "힘이 있는 워싱 면",
-        text: "앉았다 일어나도 구김이 곱게 남아요.",
+        title: "탄탄한 워싱 면",
+        text: "자연스러운 구김이 남는 면 100% 원단입니다.",
       },
     ],
-    fit: "모델 키 168cm, 1 치수를 입었어요.",
+    fit: "모델 168cm · 착용 사이즈 1",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 0 },
       { name: "두께", low: "얇음", high: "도톰함", level: 2 },
-      { name: "신축", low: "없음", high: "좋음", level: 0 },
+      { name: "신축성", low: "없음", high: "좋음", level: 0 },
     ],
     facts: [
-      ["소재", "면 100% (견본)"],
+      ["소재", "면 100%"],
       ["세탁", "세탁기 가능, 망에 넣기"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨", "소매"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨", "소매"],
       rows: [
         ["1", "118", "56", "47", "55"],
         ["2", "121", "60", "49", "56"],
@@ -726,26 +725,26 @@ export const items: SampleItem[] = [
     category: "top",
     price: 68000,
     description:
-      "셔츠 위에 하나 더 입는 베스트예요. 옆선이 넉넉해 큰 셔츠도 들어가요.",
+      "옆선에 여유가 있어 품이 넓은 셔츠 위에도 편하게 입을 수 있는 울 혼방 베스트입니다.",
     images: ["vest.webp", "vest-worn.webp"],
     options: [
-      { name: "색", values: ["회색"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["회색"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     swatches: [{ value: "회색", color: "#8d8c88", image: "vest.webp" }],
-    fit: "모델 키 168cm, 1 치수를 입었어요.",
+    fit: "모델 168cm · 착용 사이즈 1",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 0 },
       { name: "두께", low: "얇음", high: "도톰함", level: 3 },
-      { name: "신축", low: "없음", high: "좋음", level: 2 },
+      { name: "신축성", low: "없음", high: "좋음", level: 2 },
     ],
     facts: [
-      ["소재", "울 80%, 나일론 20% (견본)"],
+      ["소재", "울 80%, 나일론 20%"],
       ["세탁", "찬물 손세탁, 그늘에서 말리기"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "가슴 단면", "어깨"],
+      columns: ["사이즈", "총장", "가슴 단면", "어깨"],
       rows: [
         ["1", "57", "50", "40"],
         ["2", "59", "53", "41.5"],
@@ -759,28 +758,28 @@ export const items: SampleItem[] = [
     category: "bottom",
     price: 88000,
     description:
-      "허리 뒤에 밴드를 넣은 편한 코듀로이예요. 발목에서 살짝 좁아져요.",
+      "허리 뒤에 밴드를 넣은 코듀로이 팬츠입니다. 발목 쪽으로 갈수록 바지통이 조금씩 좁아집니다.",
     images: ["cord.webp", "cord-worn.webp"],
     options: [
-      { name: "색", values: ["올리브 브라운"] },
-      { name: "치수", values: ["1", "2", "3"] },
+      { name: "색상", values: ["올리브 브라운"] },
+      { name: "사이즈", values: ["1", "2", "3"] },
     ],
     swatches: [
       { value: "올리브 브라운", color: "#685c46", image: "cord.webp" },
     ],
-    fit: "모델 키 168cm, 1 치수를 입었어요.",
+    fit: "모델 168cm · 착용 사이즈 1",
     feel: [
       { name: "비침", low: "없음", high: "있음", level: 0 },
       { name: "두께", low: "얇음", high: "도톰함", level: 3 },
-      { name: "신축", low: "없음", high: "좋음", level: 2 },
+      { name: "신축성", low: "없음", high: "좋음", level: 2 },
     ],
     facts: [
-      ["소재", "면 98%, 스판덱스 2% (견본)"],
+      ["소재", "면 98%, 스판덱스 2%"],
       ["세탁", "뒤집어서 찬물 세탁"],
     ],
     table: {
       title: "실측 (cm)",
-      columns: ["치수", "총장", "허리 단면", "허벅지 단면", "밑단 단면"],
+      columns: ["사이즈", "총장", "허리 단면", "허벅지 단면", "밑단 단면"],
       rows: [
         ["1", "95", "32", "31", "18"],
         ["2", "97", "34.5", "32.5", "19"],
@@ -793,19 +792,19 @@ export const items: SampleItem[] = [
     name: "브러시드 울 머플러",
     category: "goods",
     price: 52000,
-    description: "폭이 넓은 울 머플러예요. 한 번만 둘러도 목이 다 덮여요.",
+    description: "폭이 32cm로 넓어 한 번만 둘러도 목을 감싸는 울 머플러입니다.",
     images: ["scarf.webp", "scarf-worn.webp"],
-    options: [{ name: "색", values: ["이끼"] }],
+    options: [{ name: "색상", values: ["이끼"] }],
     swatches: [{ value: "이끼", color: "#738066", image: "scarf.webp" }],
     scenes: [
       {
         image: "scarf-detail.webp",
-        title: "빗질한 울",
-        text: "표면을 빗어 따뜻한 공기를 머금어요.",
+        title: "브러시드 울",
+        text: "울 100% 원단의 표면을 빗어 보송한 결을 살렸습니다.",
       },
     ],
     facts: [
-      ["소재", "울 100% (견본)"],
+      ["소재", "울 100%"],
       ["크기", "폭 32 × 길이 190cm"],
       ["세탁", "드라이클리닝"],
     ],
@@ -979,5 +978,4 @@ export const looks: {
   },
 ];
 
-export const detailNotice =
-  "견본 상품이에요. 사진, 가격, 실측, 혼용률, 재고를 실제 상품으로 바꿔주세요. 교환과 반품 기준은 판매자가 정해 적어요.";
+export const detailNotice = "";

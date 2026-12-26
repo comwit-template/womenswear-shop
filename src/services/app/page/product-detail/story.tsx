@@ -1,4 +1,5 @@
 "use client";
+import { sampleShop } from "@/lib/shop-mode";
 import type { CSSProperties } from "react";
 import type { ProductView } from "@/lib/commerce";
 
@@ -92,6 +93,12 @@ export function Story({ detail }: { detail: ProductView["detail"] }) {
         </section>
       )}
       {notice && <p className="mw-notice">{notice}</p>}
+      {sampleShop && (
+        <p className="mw-notice">
+          상품 정보와 가격은 예시입니다. 견본 주문은 실제로 접수하지 않으며
+          결제와 배송도 없습니다.
+        </p>
+      )}
     </div>
   );
 }

@@ -59,7 +59,7 @@ export function Purchase({
   }
   const notice = added && (
     <p role="status" className="shop-added">
-      장바구니에 담았어요. <Link href="/cart">장바구니 보기</Link>
+      장바구니에 담았습니다. <Link href="/cart">장바구니 보기</Link>
     </p>
   );
   const options = (
@@ -112,14 +112,14 @@ export function Purchase({
             disabled={!sku || cart.busy}
             onClick={() => void submit(false)}
           >
-            장바구니
+            담기
           </Button>
           <Button
             size="lg"
             disabled={!sku || cart.busy}
             onClick={() => void submit(true)}
           >
-            {soldOut ? "품절" : "구매하기"}
+            {soldOut ? "품절" : "담고 장바구니 보기"}
           </Button>
         </div>
       )}
